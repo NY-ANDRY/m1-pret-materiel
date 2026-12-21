@@ -65,23 +65,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
-
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Partie / niveau** : parti 3, niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : visite page daisyUI et copie des liens CDN. daisyUI initialise
+- **Prompt envoyé** : 
+"
+@seance-01/liste.html @seance-01/formulaire.html , applique les style de base des element de daisyUI voici le resultat attendu : #	�l�ment	R�sultat attendu
+1	Navigation	Barre responsive avec marque, 2 liens, bouton de repli sur mobile, lien de la page courante visible
+2	Mise en page	Contenu centr� dans un conteneur, marges verticales coh�rentes
+3	Tableau	Lignes ray�es, survol, �tat affich� en pastille de couleur (vert, orange, rouge)
+4	Actions	Bouton � Voir � petit, contour bleu
+5	Formulaire	Champs pleine largeur avec le style Bootstrap, les deux dates c�te � c�te d�s la largeur md
+6	Bouton principal	Bouton plein � Enregistrer le pr�t �
+7	Pied de page	Texte discret, centr�, s�par� du contenu  ne place aucun commentaire, fait le minimal, n'ajoute aucun style personnaliser, uniquement daisyUI 
+"
+- **Réponse retenue** (résumé) : l'interface est valide
+- **Réponse rejetée ou modifiée**, avec la raison : formulaire non centre
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :  test dans le navigateur
+- **Apprentissage** (une phrase, avec vos mots) : l'IA est efficace lorsqu'on lui donne des details
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
