@@ -33,7 +33,7 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 5mn | 1 | liste statique | reponse au question basique | demander une explication claire a des IA |
-| | 2 | | | |
+| 5mn | 2 | formulaire html | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -50,6 +50,8 @@ separer thead et tbody sert a bien structurer le html, facilite la lecture de la
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
 > Réponse :
+id sert a identifier un element html, name sert a nommer un input dans un formulaire
+c'est le name qui servira a php pour recuperer les valeur des input
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
