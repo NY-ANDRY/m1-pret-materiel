@@ -5,7 +5,7 @@
 | **Numéro ETU** | 3549 |
 | **Nom et prénom** | NY ANDRY Paul Ferdinah |
 | **Date** | 22-12-2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 45mn |
 | **Dépôt public** | https://github.com/NY-ANDRY/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** | |
@@ -74,12 +74,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
+| Formulaire vide | erreur liste | oui |
+| E-mail invalide | erreur email | oui |
 | Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | ok | oui |
+| Actualisation (F5) après enregistrement | actualisation | oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | erreur sur le champ modifier | oui |
 
 ---
 
@@ -109,23 +109,25 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
-
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Partie / niveau** : Parti 3 - niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : 10 - anvancement mais trop lent.
+- **Prompt envoyé** : 
+```md
+dans @formulaire.php #	Exigence
+1	La m�me page affiche le formulaire (requ�te GET) et traite l'envoi (requ�te POST)
+2	La liste d�roulante des �quipements est lue dans la base et ne propose que les �quipements disponibles
+3	Si l'adresse est formulaire.php?equipement=3, l'�quipement 3 est pr�s�lectionn�
+4	Validation c�t� serveur : nom obligatoire, e-mail valide, deux dates obligatoires, retour pr�vu non ant�rieur � la sortie, �quipement r�ellement disponible
+5	En cas d'erreur : message d'alerte listant toutes les erreurs, et les valeurs saisies sont conserv�es dans le formulaire
+6	Si tout est valide : enregistrement du pr�t et passage de l'�quipement � l'�tat � Pr�t� �, en une seule transaction
+7	Requ�tes SQL pr�par�es pour toute valeur venant du formulaire
+8	Tout affichage de valeur saisie est �chapp�
+9	Apr�s un enregistrement r�ussi, redirection vers liste.php (elle pointera vers detail.php en partie 4) , sans commentaire, stricte necessaire. syntaxe de code simple et lisible par un humain pas pour une IA
+```
+- **Réponse retenue** (résumé) : l'IA est efficace pour les tache non critique
+- **Réponse rejetée ou modifiée**, avec la raison : -
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : test edans le navigateur
+- **Apprentissage** (une phrase, avec vos mots) : l'IA est tres efficace lorsque les consigner sont precise
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
