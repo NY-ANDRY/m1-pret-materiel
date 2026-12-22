@@ -29,16 +29,16 @@ $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetc
                 </div>
                 <ul tabindex="0"
                     class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow">
-                    <li><a href="liste.html" class="active">Équipements</a></li>
-                    <li><a href="formulaire.html">Nouveau prêt</a></li>
+                    <li><a href="liste.php" class="active">Équipements</a></li>
+                    <li><a href="formulaire.php">Nouveau prêt</a></li>
                 </ul>
             </div>
-            <a class="btn btn-ghost text-xl" href="index.html">Prêt de matériel</a>
+            <a class="btn btn-ghost text-xl" href="index.php">Prêt de matériel</a>
         </div>
         <div class="navbar-end hidden lg:flex">
             <ul class="menu menu-horizontal px-1">
-                <li><a href="liste.html" class="active">Équipements</a></li>
-                <li><a href="formulaire.html">Nouveau prêt</a></li>
+                <li><a href="liste.php" class="active">Équipements</a></li>
+                <li><a href="formulaire.php">Nouveau prêt</a></li>
             </ul>
         </div>
     </div>
