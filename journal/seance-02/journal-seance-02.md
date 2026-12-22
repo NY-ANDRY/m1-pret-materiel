@@ -9,7 +9,7 @@
 | **Dépôt public** | https://github.com/NY-ANDRY/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** | |
-| **Système et version de PHP** | |
+| **Système et version de PHP** | Ubuntu, PHP 8.5.4 |
 
 ---
 
@@ -51,6 +51,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
 > Réponse :
+- la premiere est un raccourci de la 2eme, dans le 2eme, en plus de echo, on peut y ecrire n'importe quelle code php
+- pour forcer la valeur a etre un integer, c'est probableent pour enlever les "", mais il fonctionne toujour sans cela.
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 

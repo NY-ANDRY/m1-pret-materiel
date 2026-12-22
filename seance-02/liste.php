@@ -1,3 +1,10 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+?>
+
 <!DOCTYPE html>
 <html lang="fr" data-theme="light">
 
@@ -14,11 +21,14 @@
         <div class="navbar-start">
             <div class="dropdown">
                 <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h8m-8 6h16" />
                     </svg>
                 </div>
-                <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow">
+                <ul tabindex="0"
+                    class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow">
                     <li><a href="liste.html" class="active">Équipements</a></li>
                     <li><a href="formulaire.html">Nouveau prêt</a></li>
                 </ul>
@@ -46,30 +56,32 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr class="hover">
-                        <td>VP-001</td>
-                        <td>Vidéoprojecteur</td>
-                        <td><span class="badge badge-success">Disponible</span></td>
-                        <td><a href="detail.html" class="btn btn-sm btn-outline btn-primary">Voir</a></td>
-                    </tr>
-                    <tr class="hover">
-                        <td>VP-002</td>
-                        <td>Projecteur</td>
-                        <td><span class="badge badge-warning">Prêté</span></td>
-                        <td><a href="detail.html" class="btn btn-sm btn-outline btn-primary">Voir</a></td>
-                    </tr>
-                    <tr class="hover">
-                        <td>VP-003</td>
-                        <td>Ecran</td>
-                        <td><span class="badge badge-warning">Prêté</span></td>
-                        <td><a href="detail.html" class="btn btn-sm btn-outline btn-primary">Voir</a></td>
-                    </tr>
-                    <tr class="hover">
-                        <td>VP-004</td>
-                        <td>Radio</td>
-                        <td><span class="badge badge-error">En panne</span></td>
-                        <td><a href="detail.html" class="btn btn-sm btn-outline btn-primary">Voir</a></td>
-                    </tr>
+                    <?php foreach ($equipements as $eq): ?>
+
+                        <tr class="hover">
+                            <td><?= e($eq['reference']) ?></td>
+                            <td><?= e($eq['designation']) ?></td>
+                            <td><span class="badge 
+                            <?php
+                            if ($eq['etat'] == 'Disponible') {
+                                echo 'badge-success';
+                            } else if ($eq['etat'] == 'Prêté') {
+                                echo 'badge-warning';
+                            } else {
+                                echo 'badge-error';
+                            }
+                            ?>
+                            "><?= e($eq['etat']) ?></span></td>
+                            <td><a href="detail.php?id=<?= (int) $eq['id'] ?>"
+                                    class="btn btn-sm btn-outline btn-primary">Voir</a></td>
+                        </tr>
+
+                    <?php endforeach; ?>
+                    <?php
+                    if (count($equipements) <= 0) {
+                        echo 'Aucun équipement';
+                    }
+                    ?>
                 </tbody>
             </table>
         </div>
