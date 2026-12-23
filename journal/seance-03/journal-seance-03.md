@@ -58,6 +58,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
 > Réponse :
+> 1, le public/index.php uniquement
+> les code qui se repettent, comme l'ouverture de coonnection. ecrit une fois dans leur fichier respectif.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 

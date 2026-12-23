@@ -1,10 +1,11 @@
 <?php
-include("../src/actions.php");
-include("../src/config.php");
-include("../src/db.php");
-include("../src/helpers.php");
-include("../src/routers.php");
 
-$routes = include("../src/routes.php");
+require __DIR__ . '/../src/config.php';
+require __DIR__ . '/../src/db.php';
+require __DIR__ . '/../src/helpers.php';
+require __DIR__ . '/../src/actions.php';
+require __DIR__ . '/../src/routers.php';
+
+$routes = require __DIR__ . '/../src/routes.php';
 
 repartir($_SERVER['REQUEST_METHOD'], chemin_courant(), $routes);
