@@ -1,5 +1,4 @@
 <?php
-const DB_FILE = __DIR__ . '/../data/pret.sqlite';
 
 function connecter(): PDO
 {

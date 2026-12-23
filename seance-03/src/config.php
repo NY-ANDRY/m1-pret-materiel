@@ -1,5 +1,5 @@
 <?php
 
 const RACINE = "acceuil.php";
-const DB_FILE = "pret.sqlite";
+const DB_FILE = __DIR__ . '/../data/pret.sqlite';
 const NOM_APPLICATION = "abc";

@@ -45,12 +45,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
 > Réponse :
-- apres rtrim (right trim), la valeur du retour ne present plus le "/" a la fin (a droite)
-- car on le lance avec -t (target) dans public
+> apres rtrim (right trim), la valeur du retour ne present plus le "/" a la fin (a droite)
+> car on le lance avec -t (target) dans public
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
 > Réponse :
+> ... sert a separer les element du tabeau en plusieur argument pour la fontion
+> pour indiquer clairement les problems survenu
+> renforcer la securite de l'application, eviter les injection de code.
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 

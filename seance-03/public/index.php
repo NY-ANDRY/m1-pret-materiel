@@ -1,7 +1,10 @@
 <?php
-header('Content-Type: text/plain; charset=UTF-8');
+include("../src/actions.php");
+include("../src/config.php");
+include("../src/db.php");
+include("../src/helpers.php");
+include("../src/routers.php");
 
-echo 'Méthode : ' . $_SERVER['REQUEST_METHOD'] . "\n";
-echo 'URI      : ' . $_SERVER['REQUEST_URI'] . "\n";
-echo 'Chemin   : ' . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) . "\n";
-echo 'Requête  : ' . ($_SERVER['QUERY_STRING'] ?? '') . "\n";
+$routes = include("../src/routes.php");
+
+repartir($_SERVER['REQUEST_METHOD'], chemin_courant(), $routes);
