@@ -98,23 +98,14 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
-
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : parti 3 - niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 20, avancement, jusqu'a la parti ou il ob_start est necessaire.
+- **Prompt envoyé** : 
+lit project/seance-3/TP-seance-03-point-entree-unique.md, et fait la Partie 3 � Niveau 2, semi-guid� : migrer l'application. ne fait rien d'autre, fait le minimum, tu va uniquement modifier seance-3. sans comentaire, code simple lisible par un humain mais pas pour machine. j'ai deja fait quelque modification, tu peux rectifier les erreur
+- **Réponse retenue (résumé)** : l'IA est tres efficace avec les details des exigences
+- **Réponse rejetée ou modifiée, avec la raison** : il utilise des syntaxe etrange
+- **Vérification effectuée (documentation, test, relecture du code)** : test navigateur, relecture du code
+- **Apprentissage (une phrase, avec vos mots)** : l'IA parfois trop intelligent alors il faut le limite pour garder le controle du projet.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
