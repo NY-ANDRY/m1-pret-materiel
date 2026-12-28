@@ -15,12 +15,12 @@ class Router
         $chemin_connu = false;
 
         foreach ($this->routes as [$methode_route, $motif, $action]) {
-            if (preg_match($motif, $req->chemin, $trouve) !== 1) {
+            if (preg_match($motif, $req->chemin(), $trouve) !== 1) {
                 continue;
             }
             $chemin_connu = true;
 
-            if ($methode_route !== $req->methode) {
+            if ($methode_route !== $req->methode()) {
                 continue;
             }
 
