@@ -14,7 +14,7 @@ class Equipement
 
     public static function tous(string $recherche = ''): array|false
     {
-        $req = 'SELECT * FROM equipements';
+        $req = 'SELECT * FROM equipements ORDER BY reference';
         $params = [];
 
         if (!empty($recherche)) {
@@ -30,7 +30,7 @@ class Equipement
 
     public static function disponibles(): array|false
     {
-        $req = 'SELECT * FROM equipements WHERE etat = :etat';
+        $req = 'SELECT * FROM equipements WHERE etat = :etat ORDER BY reference';
 
         $stmt = Database::connexion()->prepare($req);
         $stmt->execute([':etat' => 'Disponible']);
@@ -38,7 +38,7 @@ class Equipement
         return $stmt->fetchAll() ?? false;
     }
 
-    public static function estDisponible(int $id): array|false
+    public static function estDisponible(int $id): bool
     {
         $req = 'SELECT COUNT(id) AS count FROM equipements WHERE id = :id AND etat = :etat';
 

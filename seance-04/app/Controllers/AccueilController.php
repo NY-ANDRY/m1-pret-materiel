@@ -1,13 +1,12 @@
 <?php
-namespace App\Controller;
+namespace App\Controllers;
+
 use App\Core\Controller;
 
 class AccueilController extends Controller
 {
-
-    public function __construct()
+    public function index(): void
     {
-        vue('accueil', [], 'Accueil');
+        $this->vue('accueil', [], 'Accueil');
     }
-
 }

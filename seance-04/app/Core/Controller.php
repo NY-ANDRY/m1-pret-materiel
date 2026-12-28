@@ -3,18 +3,20 @@ namespace App\Core;
 
 class Controller
 {
+    protected Request $requete;
 
-    public function __construct()
+    public function __construct(Request $requete)
     {
+        $this->requete = $requete;
     }
 
     protected function vue(string $gabarit, array $donnees = [], string $titre = ''): void
     {
         extract($donnees);
         ob_start();
-        require RACINE . '/templates/' . $gabarit . '.php';
+        require RACINE . '/app/Views/' . $gabarit . '.php';
         $contenu = ob_get_clean();
-        require RACINE . '/templates/layout.php';
+        require RACINE . '/app/Views/layout.php';
     }
 
     protected function rediriger(string $chemin): void
@@ -23,11 +25,11 @@ class Controller
         exit;
     }
 
-    protected function erreur(int $code = 500, string $message = "internal server error"): void
+    public function erreur(int $code = 500, string $message = "internal server error"): void
     {
         http_response_code($code);
         $titre = 'Erreur ' . $code;
-        vue('erreur', ['code' => $code, 'message' => $message], $titre);
+        $this->vue('erreur', ['code' => $code, 'message' => $message], $titre);
         exit;
     }
 }

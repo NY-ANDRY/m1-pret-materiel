@@ -1,38 +1,27 @@
 <?php
-namespace App\Controller;
+namespace App\Controllers;
+
 use App\Core\Controller;
-use App\Core\Database;
+use App\Models\Equipement;
+use App\Models\Pret;
 
 class EquipementController extends Controller
 {
-
-    public function __construct()
-    {
-        vue('accueil', [], 'Accueil');
-    }
-
     public function liste(): void
     {
-        $pdo = Database::connexion();
-        $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
-        vue('liste', ['equipements' => $equipements], 'Équipements');
+        $equipements = Equipement::tous();
+        $this->vue('liste', ['equipements' => $equipements], 'Équipements');
     }
 
     public function detail(int $id): void
     {
-        $pdo = Database::connexion();
-        $stmt = $pdo->prepare('SELECT * FROM equipements WHERE id = ?');
-        $stmt->execute([$id]);
-        $equipement = $stmt->fetch();
+        $equipement = Equipement::trouver($id);
 
         if (!$equipement) {
-            erreur(404, 'Équipement introuvable.');
+            $this->erreur(404, 'Équipement introuvable.');
         }
 
-        $stmt = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = ? ORDER BY date_sortie DESC');
-        $stmt->execute([$id]);
-        $prets = $stmt->fetchAll();
-
-        vue('detail', ['equipement' => $equipement, 'prets' => $prets], 'Détail équipement');
+        $prets = Pret::deEquipement($id);
+        $this->vue('detail', ['equipement' => $equipement, 'prets' => $prets], 'Détail équipement');
     }
 }

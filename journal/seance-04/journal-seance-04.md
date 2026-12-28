@@ -20,7 +20,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
 | Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | x | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | x | ☐ | ☐ |
 | Séparer modèle, vue et contrôleur | ☐ | ☐ | x | ☐ |
 | Écrire un test automatisé simple | ☐ | x | ☐ | ☐ |
 | Expliquer une règle de dépendance entre couches | ☐ | ☐ | x | ☐ |
@@ -52,10 +52,14 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
 > Réponse :
+> - au debut du traitement
+> - php ne trouve pas la classe
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
 > Réponse :
+> - pour permetre de l'appeller n'importe ou. dans Router pour notre cas
+> - code propre et reutilisable
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
@@ -93,23 +97,19 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
+- **Partie / niveau** : partie 3 - niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 20, avancement mais trop lent
 - **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+``` md
+dans seance 4, tu va project/seance-4/TP-seance-04-mvc-maison.md, sur partie 3,
+identifie ce qui ne sont pas encore fait et fait le reste, respecte les exigence
+et ne fait pas de test. ecrit le code de la meme maniere que ceux deja
+disponible, claire et lisible par un humain. fait le minimum
+```
+- **Réponse retenue (résumé)** : l'IA est tres efficace si il possede une base de code et si oon lui donne suffisament de details
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
-
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture du code, navigation dans le navigateur
+- **Apprentissage (une phrase, avec vos mots)** : l'IA peut rectifier certains oublie au cours du codage
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
