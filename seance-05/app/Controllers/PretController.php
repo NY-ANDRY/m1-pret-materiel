@@ -1,41 +1,43 @@
 <?php
 namespace App\Controllers;
 
-use App\Core\Controller;
 use App\Models\Equipement;
 use App\Models\Pret;
+use Exception;
+use Flight;
 
-class PretController extends Controller
+class PretController
 {
     public function formulaire(): void
     {
-        $this->vue('formulaire', [
+        Flight::render('formulaire', [
             'equipements' => Equipement::disponibles(),
             'emprunteur' => '',
             'email' => '',
             'date_sortie' => '',
             'date_retour' => '',
             'remarques' => '',
-            'equipement_choisi' => (int) $this->requete->get('equipement'),
+            'equipement_choisi' => (int) Flight::request()->query->equipement,
             'erreurs' => [],
-        ], 'Nouveau prêt');
+        ]);
+
     }
 
     public function enregistrer(): void
     {
         $valeurs = [
-            'emprunteur' => $this->requete->post('emprunteur'),
-            'email' => $this->requete->post('email'),
-            'equipement' => (int) $this->requete->post('equipement'),
-            'date_sortie' => $this->requete->post('date_sortie'),
-            'date_retour' => $this->requete->post('date_retour'),
-            'remarques' => $this->requete->post('remarques'),
+            'emprunteur' => Flight::request()->data->emprunteur,
+            'email' => Flight::request()->data->email,
+            'equipement' => (int) Flight::request()->data->equipement,
+            'date_sortie' => Flight::request()->data->date_sortie,
+            'date_retour' => Flight::request()->data->date_retour,
+            'remarques' => Flight::request()->data->remarques,
         ];
 
         $erreurs = Pret::valider($valeurs);
 
         if (!empty($erreurs)) {
-            $this->vue('formulaire', [
+            Flight::render('formulaire', [
                 'equipements' => Equipement::disponibles(),
                 'emprunteur' => $valeurs['emprunteur'],
                 'email' => $valeurs['email'],
@@ -44,12 +46,12 @@ class PretController extends Controller
                 'remarques' => $valeurs['remarques'],
                 'equipement_choisi' => $valeurs['equipement'],
                 'erreurs' => $erreurs,
-            ], 'Nouveau prêt');
+            ]);
             return;
         }
 
         Pret::enregistrer($valeurs);
-        $this->rediriger('/equipements/' . $valeurs['equipement']);
+        Flight::redirect('/equipements/' . $valeurs['equipement']);
     }
 
     public function retour(int $id): void
@@ -57,9 +59,9 @@ class PretController extends Controller
         $pret = Pret::rendre($id);
 
         if (!$pret) {
-            $this->erreur(404, 'Prêt introuvable ou déjà rendu.');
+            Flight::error(new Exception('Prêt introuvable ou déjà rendu.', 404));
         }
 
-        $this->rediriger('/equipements/' . (int) $pret['equipement_id']);
+        Flight::redirect('/equipements/' . (int) $pret['equipement_id']);
     }
 }
