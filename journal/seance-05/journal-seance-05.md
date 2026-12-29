@@ -53,7 +53,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 > Réponse :
 > - Flight, on a effacer notre classe qui cree les objet
 > - erreur 500, flight passe des string
-> - je en vois pas d'erreur exacte actuellement, fatal error 500
+> - je en vois pas d'erreur exacte actuellement, 500 Internal Server Error
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
