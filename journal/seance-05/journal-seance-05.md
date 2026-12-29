@@ -45,6 +45,8 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 **Partie 1 : que contient `composer.lock` et pourquoi le versionne-t-on ? Quelle différence entre `composer install` et `composer update` ?**
 
 > Réponse :
+> - composer.lock contient la liste des dependance du projet
+> - composer install: installe les dependances avec les versions exacte preciser dans composer.lock . composer update met a jour les versions dans composer.lock aux version les plus recente autoriser
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
