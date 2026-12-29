@@ -3,7 +3,6 @@ namespace App\Controllers;
 
 use App\Models\Equipement;
 use App\Models\Pret;
-use Exception;
 use Flight;
 
 class EquipementController
@@ -12,18 +11,19 @@ class EquipementController
     {
         $recherche = trim((string) (Flight::request()->query->q ?? ''));
         $equipements = Equipement::tous($recherche);
-        Flight::render('liste', ['equipements' => $equipements]);
+        afficher('liste', ['equipements' => $equipements], 'Équipements');
     }
 
     public function detail(string $id): void
     {
+        $id = (int) $id;
         $equipement = Equipement::trouver($id);
 
         if (!$equipement) {
-            Flight::error(new Exception('Équipement introuvable.', 404));
+            erreur(404, 'Équipement introuvable.');
         }
 
         $prets = Pret::deEquipement($id);
-        Flight::render('detail', ['equipement' => $equipement, 'prets' => $prets]);
+        afficher('detail', ['equipement' => $equipement, 'prets' => $prets], 'Détail équipement');
     }
 }

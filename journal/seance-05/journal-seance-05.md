@@ -94,19 +94,12 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
+- **Partie / niveau** : partie 3 - niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 10mn, avancement lent
 - **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
-
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
+```md
+lit project/seance-5/TP-seance-05-flight-php.md, fait la partie 3, identifie ceux qui sont deja ok et fait le reste, tu modofie uniquement dans /seance-5.ne fait pas Remplir le tableau de comparaison du journal (partie 4).
+```
 - **Réponse retenue (résumé)** :
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
