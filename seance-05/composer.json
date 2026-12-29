@@ -1,0 +1,12 @@
+{
+    "name": "3549/pret-materiel",
+    "authors": [
+        {
+            "name": "NY ANDRY",
+            "email": "nyandrypaulferdinah@gmail.com"
+        }
+    ],
+    "require": {
+        "flightphp/core": "^3.19"
+    }
+}
