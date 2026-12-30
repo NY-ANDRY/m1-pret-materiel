@@ -52,6 +52,9 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 **Partie 2 : pourquoi copier `composer.json` et `composer.lock` avant le reste du code ? Que se passe-t-il à la deuxième construction sans modification ? Pourquoi Apache sert-il `public/` et pas la racine du projet ?**
 
 > Réponse :
+> - car elle servent a installer les dependance du code avec leur versions exacte
+> - docker va utiliser des caches de construction pour accelerer la construction si disponible
+> - car c'est l'unique point d'entre necessaire
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
