@@ -59,6 +59,8 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
 > Réponse :
+> - pour permetre de le modifier sans toucher au code, plus de securite
+> - avec -v, il supprime aussi les volumes
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
